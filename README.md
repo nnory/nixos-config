@@ -15,4 +15,4 @@
 След като дяловете са форматирани, монтирани в `/mnt` и е изпълнена командата `nixos-generate-config --root /mnt`:
 
 ```bash
-wget -O /mnt/etc/nixos/configuration.nix [https://raw.githubusercontent.com/ПОТРЕБИТЕЛСКО_ИМЕ/nixos-config/main/configuration.nix](https://raw.githubusercontent.com/ПОТРЕБИТЕЛСКО_ИМЕ/nixos-config/main/configuration.nix)
+wget -O /mnt/etc/nixos/configuration.nix https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix
