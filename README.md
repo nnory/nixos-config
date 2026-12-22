@@ -30,14 +30,14 @@ sudo nixos-rebuild switch --upgrade
 
 ```
 
-### 2. Обновяване само след промяна в `configuration.nix`
+## Обновяване само след промяна в `configuration.nix`
 
 ```bash
 sudo nixos-rebuild switch
 
 ```
 
-### 3. Изтегляне на обновен `configuration.nix` от GitHub и прилагане
+## Изтегляне на обновен `configuration.nix` от GitHub и прилагане
 
 ```bash
 sudo wget -O /etc/nixos/configuration.nix [https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix](https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix)
@@ -45,7 +45,7 @@ sudo nixos-rebuild switch
 
 ```
 
-### 4. Преминаване към следваща стабилна версия (например към `27.05`)
+## Преминаване към следваща стабилна версия (например към `27.05`)
 
 ```bash
 # 1. Проверка на текущия канал
