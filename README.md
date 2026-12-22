@@ -17,17 +17,7 @@
 
 ```bash
 wget -O /mnt/etc/nixos/configuration.nix https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix
-
-Ето готовата, допълнена секция за твоя **`README.md`**, в която вече е включено и преминаването към следваща стабилна версия на NixOS:
-
-```markdown
-## Обновяване на NixOS
-
-### 1. Обновяване на каналите и системата (пакети и сигурност)
-```bash
-# Изтегля последните версии на пакетите и прилага промените
 sudo nixos-rebuild switch --upgrade
-
 ```
 
 ## Обновяване само след промяна в `configuration.nix`
