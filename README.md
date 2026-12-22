@@ -72,7 +72,7 @@ sudo nixos-rebuild switch --upgrade
 sudo nixos-rebuild switch
 
 ```
-## Изтегляне на обновен `configuration.nix` от GitHub и прилагане
+## Изтегляне на подготвен `configuration.nix` от GitHub и прилагане
 ```bash
 sudo wget -O /etc/nixos/configuration.nix [https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix](https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix)
 sudo nixos-rebuild switch
