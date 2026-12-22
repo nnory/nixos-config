@@ -29,7 +29,7 @@ mkfs.ext4 -L nixos /dev/sda1
 mkfs.fat -F 32 -n boot /dev/sda2
 ```
 
-## 2. Монтиране и генериране на хардуерната конфигурация
+## 2. Монтиране и генериране на дисковата конфигурация
 
 ```
 mount /dev/disk/by-label/nixos /mnt
