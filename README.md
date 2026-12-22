@@ -8,36 +8,51 @@
 Първо се увери, че `/dev/sda` е правилният диск (с команда `lsblk` в терминала), след което изпълни ето това:
 
 ### GPT таблица
+```
 parted /dev/sda -- mklabel gpt
+```
 
 ### Основен дял (root) от 512MB до края
+```
 parted /dev/sda -- mkpart root ext4 512MB 100%
+```
 
 ### EFI/boot дял (512MB)
+```
 parted /dev/sda -- mkpart ESP fat32 1MB 512MB
 parted /dev/sda -- set 2 esp on
+```
 
 ### Форматиране на дяловете
+```
 mkfs.ext4 -L nixos /dev/sda1
 mkfs.fat -F 32 -n boot /dev/sda2
+```
 
 ## 2. Монтиране и генериране на хардуерната конфигурация
-Bash
 
+```
 mount /dev/disk/by-label/nixos /mnt
 mkdir -p /mnt/boot
 mount -o umask=077 /dev/disk/by-label/boot /mnt/boot
+```
 
 ### Генерира новия hardware-configuration.nix за машината на която се инсталира NixOS
+```
 nixos-generate-config --root /mnt
+```
 
 ## 3. Изтегляне на готовия configuration.nix от GitHub и инсталация
 
 ### Заменя шаблонния файл с качения тук готов configuration.nix
+```
 wget -O /mnt/etc/nixos/configuration.nix https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix
+```
 
 ### Стартиране на инсталацията
+```
 nixos-install
+```
 
 (По време на nixos-install ще те пита да зададеш парола за root.)
 ## 4. Парола за nasko и рестартиране
@@ -61,19 +76,19 @@ reboot
 
 След като дяловете са форматирани, монтирани в `/mnt` и е изпълнена командата `nixos-generate-config --root /mnt`:
 
-```bash
+```
 wget -O /mnt/etc/nixos/configuration.nix https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix
 sudo nixos-rebuild switch --upgrade
 ```
 
 ## Обновяване само след промяна в `configuration.nix`
 
-```bash
+```
 sudo nixos-rebuild switch
 
 ```
 ## Изтегляне на подготвен `configuration.nix` от GitHub и прилагане
-```bash
+```
 sudo wget -O /etc/nixos/configuration.nix [https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix](https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix)
 sudo nixos-rebuild switch
 ```
@@ -82,7 +97,7 @@ sudo nixos-rebuild switch
 
 
 ### 1. Проверка на текущия канал
-```bash
+```
 sudo nix-channel --list
 ```
 ### 2. Смяна на канала към новата версия (замени 27.05 със следващата актуална)
@@ -99,7 +114,7 @@ sudo nixos-rebuild switch --upgrade
 
 ### 5. Почистване на стари генерации и освобождаване на място на диска
 
-```bash
+```
 # Изтрива генерациите, по-стари от 14 дни, и почиства неизползваните пакети
 sudo nix-collect-garbage --delete-older-than 14d
 ```
