@@ -93,6 +93,7 @@
   # Файлов мениджър и архивиране.
   doublecmd
   peazip
+  udiskie
 
   # Офис, документи, бележки и калкулатор.
   libreoffice-stable
@@ -176,6 +177,7 @@ users.users.nasko = {
 };
 services.displayManager.autoLogin.enable = true;
 services.displayManager.autoLogin.user = "nasko";
+services.udisks2.enable = true;
 # Часова зона (България)
   time.timeZone = "Europe/Sofia";
 
