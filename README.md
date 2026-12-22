@@ -69,13 +69,3 @@ sudo nix-collect-garbage --delete-older-than 14d
 
 ```
 
-```
-
-<FollowUp label="Искаш ли да добавя в README.md и команда за проверка на наличните генерации и rollback?" query="Добави в секцията за обновяване в README.md и командите за проверка на генерациите и връщане (rollback) към предишна версия на NixOS."/>
-
-<ElicitationsGroup message="Още полезни бележки, които можеш да добавиш в README.md:">
-  <Elicitation label="Как да проверя коя версия на NixOS използвам" query="С коя кратка команда да проверя точната версия и активния канал на NixOS в терминала?"/>
-  <Elicitation label="Как да изпробвам нова версия безопасно с boot" query="Каква е разликата между nixos-rebuild switch и nixos-rebuild boot при преминаване към нова версия на NixOS?"/>
-</ElicitationsGroup>
-
-```
