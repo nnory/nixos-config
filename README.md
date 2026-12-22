@@ -85,7 +85,6 @@ sudo nixos-rebuild switch --upgrade
 
 ```
 sudo nixos-rebuild switch
-
 ```
 ## Изтегляне на подготвен `configuration.nix` от GitHub и прилагане
 ```
