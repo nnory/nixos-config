@@ -34,14 +34,18 @@ sudo nixos-rebuild switch
 
 ## Преминаване към следваща стабилна версия (например към `27.05`)
 
-```bash
-# 1. Проверка на текущия канал
-sudo nix-channel --list
 
+# 1. Проверка на текущия канал
+```bash
+sudo nix-channel --list
+```
 # 2. Смяна на канала към новата версия (замени 27.05 със следващата актуална)
+```
 sudo nix-channel --add [https://channels.nixos.org/nixos-27.05](https://channels.nixos.org/nixos-27.05) nixos
+```
 
 # 3. Обновяване на системата към новия канал
+```
 sudo nixos-rebuild switch --upgrade
 ```
 
