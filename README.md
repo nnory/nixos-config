@@ -3,6 +3,52 @@
 Това хранилище съдържа личния ми, тестван файл `configuration.nix` за **NixOS 26.11** с лека графична среда **IceWM**, пълна българска локализация и кирилски шрифтове.
 Този процес на инсталация се извършва от командния ред като се използва `Minimal ISO image` от ето тази страница: [NixOS download section](https://nixos.org/download/)
 
+## 1. Разделяне и форматиране на диска (/dev/sda)
+
+Първо се увери, че /dev/sda е правилният диск (с команда `lsblk` в терминала), след което изпълни ето това:
+
+### GPT таблица
+parted /dev/sda -- mklabel gpt
+
+### Основен дял (root) от 512MB до края
+parted /dev/sda -- mkpart root ext4 512MB 100%
+
+### EFI/boot дял (512MB)
+parted /dev/sda -- mkpart ESP fat32 1MB 512MB
+parted /dev/sda -- set 2 esp on
+
+### Форматиране на дяловете
+mkfs.ext4 -L nixos /dev/sda1
+mkfs.fat -F 32 -n boot /dev/sda2
+
+## 2. Монтиране и генериране на хардуерната конфигурация
+Bash
+
+mount /dev/disk/by-label/nixos /mnt
+mkdir -p /mnt/boot
+mount -o umask=077 /dev/disk/by-label/boot /mnt/boot
+
+### Генерира новия hardware-configuration.nix за машината на която се инсталира NixOS
+nixos-generate-config --root /mnt
+
+## 3. Изтегляне на готовия configuration.nix от GitHub и инсталация
+
+### Заменя шаблонния файл с качения тук готов configuration.nix
+wget -O /mnt/etc/nixos/configuration.nix https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix
+
+### Стартиране на инсталацията
+nixos-install
+
+(По време на nixos-install ще те пита да зададеш парола за root.)
+## 4. Парола за nasko и рестартиране
+
+Веднага след като nixos-install приключи, задай парола на твоя потребител и рестартирай:
+
+```
+nixos-enter --root /mnt -c 'passwd nasko'
+reboot
+```
+
 ## Основни характеристики
 * **Буутлоудър:** `systemd-boot` (UEFI / GPT)
 * **Графична среда:** `IceWM` с автоматично влизане (`autoLogin`) за потребител `nasko`
