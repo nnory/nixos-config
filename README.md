@@ -26,13 +26,10 @@ sudo nixos-rebuild switch --upgrade
 sudo nixos-rebuild switch
 
 ```
-
 ## Изтегляне на обновен `configuration.nix` от GitHub и прилагане
-
 ```bash
 sudo wget -O /etc/nixos/configuration.nix [https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix](https://raw.githubusercontent.com/nnory/nixos-config/main/configuration.nix)
 sudo nixos-rebuild switch
-
 ```
 
 ## Преминаване към следваща стабилна версия (например към `27.05`)
@@ -46,7 +43,6 @@ sudo nix-channel --add [https://channels.nixos.org/nixos-27.05](https://channels
 
 # 3. Обновяване на системата към новия канал
 sudo nixos-rebuild switch --upgrade
-
 ```
 
 *(Важно: Не променяй реда `system.stateVersion = "26.11";` в `configuration.nix` — той отговаря за съвместимостта на системните данни от първата инсталация и не пречи на обновяването.)*
@@ -56,6 +52,5 @@ sudo nixos-rebuild switch --upgrade
 ```bash
 # Изтрива генерациите, по-стари от 14 дни, и почиства неизползваните пакети
 sudo nix-collect-garbage --delete-older-than 14d
-
 ```
 
