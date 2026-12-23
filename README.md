@@ -115,5 +115,6 @@ sudo nixos-rebuild switch --upgrade
 Изтрива генерациите, по-стари от 14 дни, и почиства неизползваните пакети
 ```
 sudo nix-collect-garbage --delete-older-than 14d
+sudo nixos-rebuild boot
 ```
 
