@@ -89,6 +89,7 @@
   kdePackages.kwrited
   kdePackages.kate
   qbittorrent
+  usbutils
 
   # Файлов мениджър и архивиране.
   doublecmd
@@ -104,7 +105,16 @@
 
   # Мултимедия и игри
   vlc
-  retroarch-full
+  (retroarch.withCores (cores: with cores; [
+    fbneo            # Arcade (FinalBurn Neo) & SNK Neo Geo
+    mame2003-plus    # Arcade (MAME 2003-Plus)
+    gambatte         # Nintendo GB / GBC
+    mgba             # Nintendo GBA
+    mesen            # Nintendo NES
+    snes9x           # Nintendo SNES
+    genesis-plus-gx  # Sega Master System / Genesis / CD
+    pcsx_rearmed     # Sony PlayStation 1
+  ]))
 
   # Кодеци и мултимедийни библиотеки за аудио/видео
   ffmpeg
@@ -220,4 +230,3 @@ services.udisks2.enable = true;
     };
   };
 }
-
