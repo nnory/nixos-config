@@ -23,7 +23,7 @@ parted /dev/sda -- mkpart ESP fat32 1MB 512MB
 parted /dev/sda -- set 2 esp on
 ```
 
-### Форматиране на системен дисков системен дял
+### Форматиране на дисков системен дял
 ```
 mkfs.ext4 -L nixos /dev/sda1
 mkfs.fat -F 32 -n boot /dev/sda2
