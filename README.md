@@ -1,7 +1,7 @@
 # Моята конфигурация на NixOS - за стари компютри
 
 Това хранилище съдържа личния ми, тестван файл `configuration.nix` за **NixOS 26.11** с лека графична среда **IceWM**, пълна Българска локализация и шрифтове с Кирилица..
-Този процес на инсталация се извършва от командния ред като се използва `Minimal ISO image` от ето тази страница: [NixOS download section](https://nixos.org/download/){:target="_blank" rel="noopener noreferrer"}
+Този процес на инсталация се извършва от командния ред като се използва `Minimal ISO image` от ето тази страница: [NixOS download section](https://nixos.org/download/)
 
 ## 1. Разделяне и форматиране на диска (/dev/sda)
 
